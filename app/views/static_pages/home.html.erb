@@ -1,0 +1,26 @@
+<h1>Pexels Collection Viewer</h1>
+
+<%= form_with url: root_path, method: :get, local: true do |form| %>
+  <div style="margin-bottom: 20px;">
+    <%= form.label :query, "Search Keywords:" %>
+    <%= form.text_field :query, value: params[:query], placeholder: "e.g., nature, ocean, space" %>
+    
+    <span>OR</span>
+    
+    <%= form.label :collection_id, "Collection ID:" %>
+    <%= form.text_field :collection_id, value: params[:collection_id] %>
+    
+    <%= form.submit "Find Photos" %>
+    <%= link_to "Clear", root_path, style: "margin-left: 8px; padding: 4px 8px; background: #eee; border: 1px solid #ccc; color: #333; text-decoration: none; border-radius: 3px; font-size: 14px;" %>
+  </div>
+<% end %>
+
+<div class="photos-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+  <% @photos.each do |photo| %>
+    <div class="photo-card">
+      <!-- Use 'medium' or 'large' depending on your grid layout needs -->
+      <img src="<%= photo.dig('src', 'medium') %>" alt="<%= photo['alt'] %>" style="width: 100%; border-radius: 8px;">
+      <p>Photographer: <%= photo['photographer'] %></p>
+    </div>
+  <% end %>
+</div>
